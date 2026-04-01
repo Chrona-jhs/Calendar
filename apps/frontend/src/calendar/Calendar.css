@@ -1,0 +1,384 @@
+/* src/Calendar.css */
+
+/* =========================================
+   1. 캘린더 메인 레이아웃
+   ========================================= */
+   .calendar-area {
+    flex: 1;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* =========================================
+     2. 상단 헤더 (네비게이션 및 제목)
+     ========================================= */
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  /* 이전/다음 달 이동 버튼 스타일 */
+  .calendar-header button {
+    border: none;
+    background: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #666;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+  }
+  
+  .calendar-header button:hover {
+    background-color: #f5f5f5;
+  }
+  
+  /* 년/월 제목 (클릭 시 연간/월간 뷰 전환) */
+  .calendar-title {
+    cursor: pointer;
+  }
+  
+  /* =========================================
+     3. 월간 뷰 (Month View) 그리드
+     ========================================= */
+  /* 요일 표시 줄 (일, 월, 화...) */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #666;
+  }
+  
+  /* 날짜가 표시되는 전체 그리드 */
+  .dates-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 1px;
+    background: #eee; /* 그리드 선 색상 역할 */
+    flex: 1;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  /* 개별 날짜 칸 */
+  .date-cell {
+    background: white;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* 날짜 숫자를 우측 정렬 */
+    transition: all 0.2s ease;
+    min-height: 85px;
+    position: relative;
+  }
+  
+  .date-cell:hover {
+    background-color: #f8f9fa;
+  }
+  
+  /* 선택된 날짜 강조 */
+  .date-cell.selected {
+    background-color: #e8f4fd;
+    box-shadow: inset 0 0 0 2px #4a90e2;
+  }
+  
+  /* 오늘 날짜 표시 (숫자 뒤에 파란 원) */
+  .date-cell.today span {
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+  }
+  
+  /* =========================================
+     4. 일정 표시 바 (Event Bar)
+     ========================================= */
+  .event-bar {
+    width: 100%;
+    height: 6px;
+    margin-top: 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+  
+  .event-bar:hover {
+    transform: scale(1.02, 1.4); /* 호버 시 약간 커짐 */
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* =========================================
+     5. 메모 아이콘 (Memo Icon)
+     ========================================= */
+  /* 날짜 칸 좌측 상단에 메모 아이콘 배치 */
+  .memo-wrapper {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-width: 70%;
+    z-index: 5;
+  }
+  
+  /* 작은 노란색 메모 아이콘 스타일 */
+  .tiny-memo {
+    width: 12px;
+    height: 12px;
+    background-color: #FDCB6E;
+    border: 1px solid #eebb4d;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .tiny-memo:hover {
+    transform: scale(1.3);
+    background-color: #ffeaa7;
+    z-index: 10;
+  }
+  
+  /* =========================================
+     6. 연간 뷰 (Year View) 스타일
+     ========================================= */
+  /* 12개월을 보여주는 그리드 컨테이너 */
+  .year-view-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4열 */
+    grid-template-rows: repeat(3, 1fr);    /* 3행 */
+    gap: 15px;
+    padding: 10px;
+    overflow-y: auto;
+    height: 100%;
+  }
+  
+  /* 연간 뷰의 개별 월 카드 */
+  .mini-calendar-card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .mini-calendar-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #1890ff;
+  }
+  
+  /* 미니 달력의 월 제목 */
+  .mini-month-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    text-align: left;
+    padding-left: 5px;
+  }
+  
+  .mini-month-title.this-month {
+    color: #ff4d4f;
+  }
+  
+  /* 미니 달력 내부 날짜 그리드 */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+  
+  .mini-day {
+    font-size: 0.6rem;
+    color: #333;
+    padding: 2px 0;
+  }
+  
+  .mini-day.empty {
+    pointer-events: none;
+  }
+  
+  /* 연간 뷰에서 오늘 날짜 강조 (빨간 원) */
+  .mini-day.today {
+    background-color: #ff4d4f;
+    color: white !important;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+  
+  /* =========================================
+     7. 유틸리티 (텍스트 색상)
+     ========================================= */
+  .text-red {
+    color: #ff4d4f !important;
+  }
+  
+  .text-blue {
+    color: #1890ff !important;
+  }
+
+  /* =========================================
+     8. 외부API로 불러온 공휴일(data.go.kr)
+     ========================================= */
+.date-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* 이름은 왼쪽, 숫자는 오른쪽 */
+  align-items: center;
+  padding-bottom: 5px;
+}
+
+.day-number {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/*  공휴일 이름표 스타일 */
+.holiday-label {
+  font-size: 10px;
+  color: #ff4d4f;
+  background-color: #fff1f0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  max-width: 65%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+/* 선택되었을 때 글자색 유지 */
+.date-cell.selected .text-red {
+  color: #ff4d4f !important;
+}
+
+
+/* =========================================
+   [추가] 다크모드 스타일 (Calendar)
+   ========================================= */
+
+/* 1. 메인 배경 */
+body.dark-mode .calendar-area {
+  background-color: #1e1e1e;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* 2. 헤더 (년월 제목, 버튼) */
+body.dark-mode .calendar-header {
+  border-bottom-color: #333;
+}
+
+body.dark-mode .calendar-header button {
+  color: #aaa;
+}
+
+body.dark-mode .calendar-header button:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+body.dark-mode .calendar-title h2 {
+  color: #fff;
+}
+
+/* 3. 그리드 및 날짜 칸 */
+body.dark-mode .days-grid {
+  color: #aaa;
+}
+
+body.dark-mode .dates-grid {
+  background: #333; /* 그리드 선 색상 */
+  border-color: #333;
+}
+
+body.dark-mode .date-cell {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .date-cell:hover {
+  background-color: #2a2a2a;
+}
+
+/* 4. 선택된 날짜 */
+body.dark-mode .date-cell.selected {
+  background-color: #1a2a3a; /* 어두운 파란색 */
+  box-shadow: inset 0 0 0 2px #3b82f6;
+}
+
+/* 5. 오늘 날짜 원 */
+body.dark-mode .date-cell.today span {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+/* 6. 공휴일 라벨 */
+body.dark-mode .holiday-label {
+  background-color: #4a1a1a; /* 어두운 빨간 배경 */
+  color: #ff7875;
+}
+
+/* 7. 연간 뷰 (Year View) */
+body.dark-mode .year-view-container {
+  background-color: transparent;
+}
+
+/* 연간 뷰 스크롤바 다크모드 적용 (Chrome, Safari, Edge) */
+body.dark-mode .year-view-container::-webkit-scrollbar {
+    width: 8px;
+}
+body.dark-mode .year-view-container::-webkit-scrollbar-track {
+    background: #1e1e1e; 
+}
+body.dark-mode .year-view-container::-webkit-scrollbar-thumb {
+    background: #555; 
+    border-radius: 4px;
+}
+body.dark-mode .year-view-container::-webkit-scrollbar-thumb:hover {
+    background: #777; 
+}
+
+body.dark-mode .mini-calendar-card {
+  background-color: #252525;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .mini-month-title {
+  color: #e0e0e0;
+}
+
+body.dark-mode .mini-day {
+  color: #bbb;
+}

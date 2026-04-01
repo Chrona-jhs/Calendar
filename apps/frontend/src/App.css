@@ -1,0 +1,80 @@
+/* src/App.css */
+
+/* 전체 레이아웃 */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;       
+  flex-direction: column;
+}
+
+/* 상단 헤더 바 */
+.app-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  /* 중앙 정렬로 아이콘이 정확히 가운데 오도록 */
+  width: 100%;         /* 전체 너비 사용 */
+  /* 목록을 좌측 끝에 배치하기 위해서 상단 헤더 바 너비 제한 해체 없앴음 */
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box; /* 패딩 포함 크기 계산 */
+}
+
+/* 목록 버튼 좌측 영역 끝에 배치 */
+.header-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* 로고 및 타이틀 그룹 */
+.logo-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  flex: 1; /* 중앙 정렬을 위해 공간 차지 */
+}
+
+/* 로고 아이콘 (이모지) */
+.logo-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* 앱 타이틀 텍스트 */
+.app-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: #2c3e50;
+  letter-spacing: 0.5px;
+}
+
+/*  웹사이트 전체 다크모드 스타일 --- */
+
+/* 1. 기본 배경 및 글자색 반전 */
+body.dark-mode {
+  background-color: #121212; /* 아주 어두운 회색 */
+  color: #e0e0e0; /* 밝은 회색 글자 */
+}
+
+/* 2. 앱 컨테이너 */
+body.dark-mode .app-container {
+  background-color: #121212;
+}
+
+/* 3. 헤더 바 어둡게 */
+body.dark-mode .app-header-bar {
+  background-color: #1e1e1e; /* 배경보다 살짝 밝게 구분 */
+  border-bottom: 1px solid #333; /* 테두리도 어둡게 */
+}
+
+/* 4. 앱 제목 (기존엔 짙은 색이었으므로 밝게 변경) */
+body.dark-mode .app-title {
+  color: #ffffff;
+}

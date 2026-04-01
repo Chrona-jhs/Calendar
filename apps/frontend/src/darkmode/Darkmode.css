@@ -1,0 +1,69 @@
+/* src/Darkmode.css */
+
+.darkmode-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 15px; /* 로그인 버튼과의 간격 */
+  }
+  
+  .mode-icon {
+    font-size: 18px;
+    cursor: default;
+    user-select: none;
+  }
+  
+  /* 스위치 본체 */
+  .header-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+  
+  .header-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  /* 슬라이더 (움직이는 배경) */
+  .header-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc; /* 기본(라이트모드) 색상 */
+    transition: .4s;
+    border-radius: 34px;
+  }
+  
+  /* 동그라미 버튼 */
+  .header-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  
+  /* --- 체크되었을 때 (다크모드 ON) --- */
+  input:checked + .header-slider {
+    background-color: #667eea; /* 포인트 컬러 (보라빛 파랑) */
+  }
+  
+  input:checked + .header-slider:before {
+    transform: translateX(20px);
+  }
+  
+  /* --- 다크모드일 때 스위치 자체의 스타일 조정 --- */
+  body.dark-mode .header-slider {
+    background-color: #555;
+  }
+  body.dark-mode input:checked + .header-slider {
+    background-color: #667eea;
+  }

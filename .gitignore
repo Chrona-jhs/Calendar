@@ -1,0 +1,49 @@
+# ========================================
+# Chrona Calendar - Root .gitignore
+# ========================================
+
+# Environment Variables
+.env
+.env.local
+.env.production
+.env.*.local
+
+# SSL Certificates
+certbot/
+*.pem
+*.key
+*.crt
+
+# Backups
+backups/
+*.sql
+*.sql.gz
+
+# Nginx Logs
+nginx/logs/
+nginx/error.log
+nginx/access.log
+
+# Docker volumes
+postgres_data/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

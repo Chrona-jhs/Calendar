@@ -1,0 +1,69 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Production VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            # Navigate to project directory
+            cd /opt/chrona-calendar
+
+            # Pull latest changes
+            git pull origin main
+
+            # Stop and remove old containers
+            docker compose -f docker-compose.prod.yml down
+
+            # Pull latest images and rebuild
+            docker compose -f docker-compose.prod.yml up -d --build
+
+            # Clean up old images
+            docker image prune -af
+
+            # Show running containers
+            docker ps
+
+      - name: Wait for services to be healthy
+        run: sleep 30
+
+      - name: Health check
+        run: |
+          echo "Checking backend health..."
+          curl -f https://${{ secrets.DOMAIN }}/api/actuator/health || exit 1
+          echo "Backend is healthy!"
+
+          echo "Checking frontend health..."
+          curl -f https://${{ secrets.DOMAIN }}/health || exit 1
+          echo "Frontend is healthy!"
+
+      - name: Deployment summary
+        if: success()
+        run: |
+          echo "✅ Deployment successful!"
+          echo "🌐 Application URL: https://${{ secrets.DOMAIN }}"
+          echo "📅 Deployed at: $(date)"
+
+      - name: Deployment failed
+        if: failure()
+        run: |
+          echo "❌ Deployment failed!"
+          echo "Please check the logs above for details."
+          exit 1

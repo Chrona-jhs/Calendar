@@ -1,0 +1,41 @@
+# ===========================================
+# Initial Nginx Configuration (Before SSL)
+# SSL 인증서 발급 전 임시 설정
+# ===========================================
+#
+# 사용법:
+# 1. 이 파일을 default.conf.template 대신 사용
+# 2. SSL 인증서 발급 후 default.conf.template로 교체
+#
+
+server {
+    listen 80;
+    server_name ${DOMAIN} www.${DOMAIN};
+
+    # Certbot validation
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    # Temporary response for testing
+    location /health {
+        access_log off;
+        return 200 'OK - Nginx is running\n';
+        add_header Content-Type text/plain;
+    }
+
+    # Redirect to frontend (development/testing)
+    location / {
+        proxy_pass http://frontend:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    # API proxy
+    location /api/ {
+        proxy_pass http://backend:8080/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

@@ -1,0 +1,1108 @@
+/* src/ScheduleMemo.css */
+
+/* =========================================
+   1. 오른쪽 패널 공통 레이아웃
+   ========================================= */
+   .right-panel {
+    width: 400px;
+    flex: none;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    padding: 32px;
+    height: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .panel-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* --- 애니메이션 --- */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* =========================================
+     2. 상단 헤더 및 스크롤 영역
+     ========================================= */
+  .panel-sticky-header {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 10;
+    padding-top: 0;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .panel-date-label {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  
+  .panel-scroll-area {
+    flex: 1; 
+    overflow-y: auto; /* 내용 넘치면 스크롤 */
+    overflow-x: visible;
+    min-height: 0;
+    padding-right: 5px; /* 스크롤바 공간 */
+    padding-bottom: 140px; /* 하단 여백 */
+  }
+  
+  /* =========================================
+     3. 섹션 (오늘의 일정, 메모)
+     ========================================= */
+  .section-wrapper {
+    margin-bottom: 25px;
+  }
+  
+  .section-header {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8eaed;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+  }
+  
+  .section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .header-icon {
+    font-size: 18px;
+  }
+  
+  .count-badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  
+  .count-badge.blue {
+    color: #4a90e2;
+    background-color: #e8f4fd;
+  }
+  
+  .count-badge.orange {
+    color: #f59e0b;
+    background-color: #fef3e2;
+  }
+  
+  /* + 버튼 스타일 */
+  .circle-add-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.2s;
+    font-weight: bold;
+  }
+  
+  .circle-add-btn.blue {
+    background-color: #e8f4fd;
+    color: #4a90e2;
+  }
+  
+  .circle-add-btn.blue:hover {
+    background-color: #4a90e2;
+    color: white;
+  }
+  
+  .circle-add-btn.orange {
+    background-color: #fef3e2;
+    color: #f59e0b;
+  }
+  
+  .circle-add-btn.orange:hover {
+    background-color: #f59e0b;
+    color: white;
+  }
+  
+  /* =========================================
+     4. 아이템 카드 (일정, 메모)
+     ========================================= */
+  .event-item-card {
+    padding: 14px;
+    cursor: pointer;
+    background-color: white;
+    border: 1px solid color-mix(in srgb, var(--event-color, #60a5fa) 25%, #ffffff);
+    border-left: 4px solid var(--event-color, #60a5fa);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--event-color, #60a5fa) 20%, transparent);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .event-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--event-color, #60a5fa) 30%, transparent);
+  }
+  
+  .event-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  
+  .event-item-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #333;
+    flex: 1;
+  }
+  
+  .event-color-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+  }
+  
+  .event-time-info {
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .event-preview-memo {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #888;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  /* 메모 카드 스타일 */
+  .memo-item-card {
+    background-color: white;
+    border: 1px solid #fef3c7;
+    border-left: 4px solid #fbbf24;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(251, 191, 36, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .memo-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(251, 191, 36, 0.15);
+  }
+  
+  .memo-inline-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .memo-inline-input {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 0;
+    color: #333;
+  }
+  
+  .memo-text-view {
+    cursor: pointer;
+    color: #333;
+    line-height: 1.5;
+    flex: 1;
+    word-break: break-word;
+  }
+  
+  .trash-icon-btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    color: #ef4444;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  
+  .trash-icon-btn:hover {
+    opacity: 1;
+  }
+  
+  /* =========================================
+     5. 빈 상태 & 새 메모 입력
+     ========================================= */
+  .empty-state-box {
+    background-color: #f8f9fa;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    padding: 30px 20px;
+    color: #999;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .empty-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+    opacity: 0.4;
+  }
+  
+  .empty-text {
+    font-weight: 500;
+  }
+  
+  .new-memo-wrapper {
+    margin-top: 15px;
+  }
+  
+  .new-memo-box {
+    background-color: white;
+    border: 2px solid #fbbf24;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.12);
+  }
+  
+  .new-memo-input {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 0;
+    color: #333;
+  }
+  
+  .new-memo-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  
+  /* 공통 작은 버튼 */
+  .small-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  
+  .small-btn.cancel {
+    background-color: white;
+    color: #666;
+    border: 1px solid #e5e5e5;
+  }
+  
+  .small-btn.cancel:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .small-btn.save {
+    background: white;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  
+  .small-btn.save:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* =========================================
+     6. [EVENT 모드] 상단바 및 폼
+     ========================================= */
+  .panel-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 16px;
+    position: relative;
+  }
+  
+  .back-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: #666;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    z-index: 10;
+    transition: all 0.2s;
+  }
+  
+  .back-btn:hover {
+    background-color: #f5f5f5;
+    color: #333;
+  }
+  
+  .panel-center-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    width: max-content;
+  }
+  
+  /* 폼 컨테이너 */
+  .event-form-wrapper {
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px;
+    padding: 5px; /* 내부 여백 */
+    overflow: visible;
+  }
+  
+  .form-input-wrapper {
+    margin-bottom: 0;
+  }
+  
+  .form-input-title {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s;
+    font-weight: 500;
+    box-sizing: border-box;
+  }
+  
+  .form-input-title:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  .form-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: visible;
+  }
+
+  .form-switch-row.tight-bottom {
+    margin-bottom: 0;
+  }
+
+  .form-switch-row.tight-top {
+    margin-top: 0;
+  }
+  
+  /* 토글 스위치 */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    margin: 0;
+  }
+  
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e9e9ea;
+    transition: .4s;
+    border-radius: 34px;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  input:checked + .slider {
+    background-color: #34c759;
+  }
+  
+  input:checked + .slider:before {
+    transform: translateX(22px);
+  }
+  
+  /* 날짜 및 시간 선택 (Flex 가로 정렬) */
+  .form-date-section {
+    margin-bottom: 0;
+  }
+  
+  .date-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+  
+  .date-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .time-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .field-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  
+  .form-date-input {
+    width: 100%;
+    padding: 7px;
+    font-size: 13px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+  }
+  
+  /* 시간 드롭다운 */
+  .custom-dropdown {
+    position: relative;
+    display: inline-block;
+    z-index: 100; 
+  }
+  
+  .dropdown-trigger {
+    padding: 7px;
+    font-size: 13px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    min-width: 70px;
+    text-align: center;
+    position: relative;
+    z-index: 101;
+  }
+  
+  .dropdown-trigger:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 9999;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-top: 2px;
+    max-height: 180px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 70px;
+    box-sizing: border-box;
+    padding-right: 6px; /* 스크롤바 여유 */
+    scrollbar-gutter: stable;
+  }
+  
+  .dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    background-color: white;
+  }
+  
+  .dropdown-item:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .dropdown-item.selected {
+    background-color: #f0f0f0;
+  }
+  
+  /* 색상 선택 */
+  .color-picker-row {
+    margin-bottom: 0;
+  }
+  
+  .color-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 3px solid transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0.8;
+  }
+  
+  .color-circle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+  }
+  
+  .color-circle.active {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: #1a1a1a;
+  }
+  
+  /* 상세 내용 */
+  .form-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    font-size: 14px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    line-height: 1.5;
+    transition: all 0.3s;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  
+  .form-textarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  /* 저장 버튼 */
+  .action-btn {
+    width: 100%;
+    padding: 14px 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.5px;
+  }
+  
+  .action-btn.save {
+    background: #60a5fa;
+    color: white;
+    box-shadow: 0 2px 8px rgba(96, 165, 250, 0.2);
+    margin-top: 10px; /* 상단 여백 추가 */
+  }
+  
+  .action-btn.save:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  
+  /* --- [VIEW 모드] 상세 보기 --- */
+  .view-mode-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .view-color-strip {
+    width: 6px;
+    height: 40px;
+    border-radius: 3px;
+  }
+  
+  .view-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .view-field {
+    margin-bottom: 15px;
+  }
+  
+  .view-info-label {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  
+  .view-info-content {
+    font-size: 15px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .view-memo-box {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+  }
+  
+  /* 수정/삭제 버튼 그룹 */
+  .action-btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+  }
+  
+  .action-btn.edit {
+    flex: 1;
+    padding: 12px;
+    color: white;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .action-btn.edit:hover {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+  }
+  
+  .action-btn.delete {
+    flex: 1;
+    padding: 12px;
+    background-color: transparent;
+    color: currentColor;
+    border: 2px solid currentColor;
+  }
+  
+  .action-btn.delete:hover {
+    background-color: currentColor;
+    color: white;
+    transform: translateY(-2px);
+  }
+  
+  /* --- [MEMO 모드] 메모 전체 화면 --- */
+  .memo-full-height {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fffdf0;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03);
+    height: 100%;
+  }
+  
+  .memo-header-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 10px;
+  }
+  
+  .memo-date-badge {
+    font-size: 0.85rem;
+    color: #888;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+    width: fit-content;
+  }
+  
+  .full-memo-area {
+    flex: 1;
+    background: transparent;
+    border: none;
+    resize: none;
+    outline: none;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-top: 10px;
+    width: 100%;
+  }
+  
+  /* 하단 버튼 영역 */
+  .memo-save-area {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .delete-btn-transparent {
+    flex: 1;
+    padding: 12px 20px;
+    background-color: transparent;
+    color: #ef4444;
+    border: 2px solid #ef4444;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+  
+  .delete-btn-transparent:hover {
+    background-color: #ef4444;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  }
+  
+  .save-btn-white {
+    flex: 1;
+    padding: 12px 24px;
+    background: white;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  
+  .save-btn-white:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* =========================================
+   [추가] 다크모드 스타일 (ScheduleMemo)
+   ========================================= */
+
+/* 1. 우측 패널 배경 */
+body.dark-mode .right-panel {
+  background-color: #1e1e1e;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .panel-sticky-header {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .panel-date-label {
+  color: #fff;
+}
+
+/* 2. 섹션 헤더 */
+body.dark-mode .section-header {
+  color: #ddd;
+  border-bottom-color: #333;
+}
+
+/* 카운트 뱃지 (약간 어둡게 조정) */
+body.dark-mode .count-badge.blue {
+  background-color: #1a2a3a;
+  color: #60a5fa;
+}
+
+body.dark-mode .count-badge.orange {
+  background-color: #3a2a1a;
+  color: #fbbf24;
+}
+
+/* 원형 추가 버튼 */
+body.dark-mode .circle-add-btn.blue {
+  background-color: #1a2a3a;
+  color: #60a5fa;
+}
+body.dark-mode .circle-add-btn.blue:hover {
+  background-color: #60a5fa;
+  color: white;
+}
+
+body.dark-mode .circle-add-btn.orange {
+  background-color: #3a2a1a;
+  color: #fbbf24;
+}
+body.dark-mode .circle-add-btn.orange:hover {
+  background-color: #fbbf24;
+  color: white;
+}
+
+/* 3. 일정 카드 (Event Item) */
+body.dark-mode .event-item-card {
+  background-color: #252525;
+  border-color: #444; /* 기본 테두리 */
+  border-left-width: 4px; /* 왼쪽 컬러바 유지 */
+}
+
+body.dark-mode .event-item-title {
+  color: #e0e0e0;
+}
+
+body.dark-mode .event-time-info {
+  color: #aaa;
+}
+
+body.dark-mode .event-preview-memo {
+  border-top-color: #444;
+  color: #888;
+}
+
+/* 4. 메모 카드 (Memo Item) */
+body.dark-mode .memo-item-card {
+  background-color: #252525;
+  border: 1px solid #444;
+  border-left: 4px solid #fbbf24; /* 노란색 포인트 유지 */
+}
+
+body.dark-mode .memo-text-view {
+  color: #ddd;
+}
+
+body.dark-mode .memo-inline-input {
+  color: #fff;
+}
+
+body.dark-mode .trash-icon-btn {
+  color: #ff6b6b;
+}
+
+/* 5. 빈 상태 (Empty State) */
+body.dark-mode .empty-state-box {
+  background-color: #252525;
+  border-color: #444;
+  color: #888;
+}
+
+/* 6. 입력 폼 (Forms & Inputs) */
+body.dark-mode .new-memo-box {
+  background-color: #252525;
+  border-color: #fbbf24;
+}
+body.dark-mode .new-memo-input {
+  color: #fff;
+}
+
+body.dark-mode .small-btn.cancel {
+  background-color: #333;
+  color: #ddd;
+  border-color: #555;
+}
+body.dark-mode .small-btn.cancel:hover {
+  background-color: #444;
+}
+
+body.dark-mode .small-btn.save {
+  background-color: #444;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode .small-btn.save:hover {
+  background-color: #555;
+}
+
+/* 7. 일정 추가/수정 화면 (Event Form) */
+body.dark-mode .panel-top-bar {
+  border-bottom-color: #333;
+}
+body.dark-mode .panel-center-title {
+  color: #fff;
+}
+body.dark-mode .back-btn {
+  color: #aaa;
+}
+body.dark-mode .back-btn:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* 입력 필드 공통 */
+body.dark-mode .form-input-title,
+body.dark-mode .form-date-input,
+body.dark-mode .form-textarea {
+  background-color: #252525;
+  border-color: #444;
+  color: #fff;
+}
+
+body.dark-mode .form-input-title:focus,
+body.dark-mode .form-date-input:focus,
+body.dark-mode .form-textarea:focus {
+  border-color: #60a5fa;
+}
+
+/* 스위치 행 */
+body.dark-mode .form-switch-row {
+  background-color: #252525;
+}
+body.dark-mode .form-switch-row span {
+  color: #ddd !important;
+}
+
+/* 드롭다운 (Dropdown) */
+body.dark-mode .dropdown-trigger {
+  background-color: #252525;
+  border-color: #444;
+  color: #fff;
+}
+body.dark-mode .dropdown-trigger:hover {
+  background-color: #333;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: #252525;
+  border-color: #444;
+}
+body.dark-mode .dropdown-item {
+  background-color: #252525;
+  color: #ddd;
+}
+body.dark-mode .dropdown-item:hover {
+  background-color: #333;
+}
+body.dark-mode .dropdown-item.selected {
+  background-color: #444;
+}
+
+/* 라벨 */
+body.dark-mode .field-label {
+  color: #aaa;
+}
+
+/* 8. 상세 보기 (View Mode) */
+body.dark-mode .view-mode-header {
+  border-bottom-color: #333;
+}
+body.dark-mode .view-title {
+  color: #fff;
+}
+body.dark-mode .view-info-content {
+  color: #ddd;
+}
+body.dark-mode .view-memo-box {
+  background-color: #252525;
+  color: #ccc;
+}
+body.dark-mode .action-btn.delete {
+    background-color: transparent !important;
+    /* color/border는 인라인 스타일을 따르지만 배경은 투명 */
+}
+body.dark-mode .action-btn.delete:hover {
+    background-color: rgba(255,255,255,0.1) !important;
+}
+
+/* 9. 전체 메모장 (Full Memo) */
+body.dark-mode .memo-full-height {
+  background-color: #2a2a2a; /* 노란색 대신 어두운 회색 */
+  color: #fff;
+}
+
+body.dark-mode .memo-header-group {
+  border-bottom-color: #444;
+}
+
+body.dark-mode .full-memo-area {
+  color: #eee;
+}
+
+body.dark-mode .save-btn-white {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode .save-btn-white:hover {
+  background-color: #444;
+}

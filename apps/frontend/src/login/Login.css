@@ -1,0 +1,439 @@
+/* --- 로그인 버튼 & 사용자 프로필 영역 --- */
+.login-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  /* .profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+  } */
+  .profile-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #000; /* 검은색 배경 */
+    color: #fff; /* 흰색 글자 */
+    border-radius: 50%; /* 동그라미 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    user-select: none; /* 텍스트 드래그 방지 */
+    border: 2px solid #333; /* 배경과 대비를 위한 얇은 테두리 (선택) */
+  }
+  
+  .user-name {
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .logout-btn {
+    padding: 6px 14px;
+    background-color: transparent;
+    color: #666;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: 10px;
+    transition: all 0.2s;
+  }
+  
+  .logout-btn:hover {
+    background-color: #f8f9fa;
+    color: #333;
+    border-color: #ccc;
+  }
+  
+  /* --- 로그인 버튼 (비로그인 상태) --- */
+  .account-dropdown {
+    position: relative;
+  }
+  
+  .login-btn {
+    padding: 8px 20px;
+    background-color: white;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  
+  .login-btn:hover {
+    background-color: #f5f5f5;
+    border-color: #999;
+  }
+  
+  /* --- 모달 공통 스타일 --- */
+  .modal-container {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 340px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e0e0e0;
+    z-index: 1000;
+  }
+  
+  .modal-header {
+    margin-bottom: 20px;
+  }
+
+  .modal-header-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .modal-header-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    margin-bottom: 10px;
+    color: #666;
+  }
+  
+  .modal-title {
+    margin: 0 0 8px 0;
+    font-size: 18px; /* 로그인 방법 선택 화면 */
+    font-weight: 600;
+  }
+  
+  .modal-title.large {
+    font-size: 20px; /* 로그인/회원가입 화면 */
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  
+  .modal-subtitle {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+  }
+  
+  /* --- 버튼 스타일 --- */
+  .btn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .site-login-btn {
+    padding: 12px;
+    background-color: white;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #667eea;
+    transition: all 0.2s;
+  }
+  
+  .site-login-btn:hover {
+    background-color: #667eea;
+    color: white;
+  }
+  
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0;
+  }
+  
+  .line {
+    flex: 1;
+    height: 1px;
+    background-color: #e0e0e0;
+  }
+  
+  .divider-text {
+    color: #999;
+    font-size: 12px;
+  }
+  
+  .google-login-btn {
+    padding: 12px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  
+  .google-login-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #4285f4;
+  }
+  
+  .cancel-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+  }
+  
+  /* --- 폼 스타일 (로그인/회원가입) --- */
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .input-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  
+  .form-input:focus {
+    border-color: #667eea;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #667eea;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+  
+  .submit-btn:hover {
+    background-color: #5568d3;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  }
+  
+  .switch-mode-text {
+    margin-top: 16px;
+    text-align: center;
+  }
+  
+  .switch-msg {
+    color: #666;
+    font-size: 13px;
+  }
+  
+  .switch-btn {
+    background: none;
+    border: none;
+    color: #667eea;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: underline;
+  }
+  
+  /* --- 구글 계정 목록 --- */
+  .account-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .account-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #f0f0f0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: white;
+  }
+  
+  .account-item:hover {
+    background-color: #f8f9fa;
+    border-color: #4285f4;
+  }
+  
+  .account-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  
+  .account-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  
+  .account-email {
+    color: #666;
+    font-size: 12px;
+  }
+
+  /* 에러 메시지 스타일 */
+.error-message {
+  color: #ef4444; /* 선명한 빨간색 */
+  font-size: 11px;
+  margin-top: 5px;
+  font-weight: 500;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* 에러 발생 시 입력창 테두리 강조 */
+.form-input.input-error {
+  border-color: #ef4444;
+  background-color: #fff1f0;
+}
+
+/* 에러 시 버튼 비활성화 시각화 */
+.submit-btn.disabled {
+  background-color: #ccc;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 로그인 관련 다크모드 --- */
+
+/* 1. 로그인 버튼 (헤더에 있는 것) */
+body.dark-mode .login-btn {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+body.dark-mode .login-btn:hover {
+  background-color: #444;
+}
+
+/* 2. 로그인 후 이름 */
+body.dark-mode .user-name {
+  color: #e0e0e0;
+}
+
+/* 3. 로그아웃 버튼 */
+body.dark-mode .logout-btn {
+  color: #bbb;
+  border-color: #555;
+}
+
+body.dark-mode .logout-btn:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* 4. 로그인 모달창 (흰색 박스) */
+body.dark-mode .modal-container {
+  background-color: #222;
+  border-color: #444;
+  color: #fff;
+}
+
+/* 5. 모달 내부 텍스트들 */
+body.dark-mode .modal-title,
+body.dark-mode .input-label {
+  color: #fff;
+}
+
+body.dark-mode .modal-subtitle,
+body.dark-mode .back-btn {
+  color: #aaa;
+}
+
+/* 6. 입력창 (흰색 -> 어두운 색) */
+body.dark-mode .form-input {
+  background-color: #333;
+  border-color: #555;
+  color: white;
+}
+
+body.dark-mode .form-input:focus {
+  border-color: #667eea; /* 포커스 색상은 유지 */
+}
+
+/* 7. 구글/이메일 로그인 버튼 배경 */
+body.dark-mode .google-login-btn,
+body.dark-mode .site-login-btn {
+  background-color: #333;
+  border-color: #555;
+  color: #fff;
+}
+
+body.dark-mode .site-login-btn {
+  color: #8ca0ff; /* 파란색 글씨는 좀 더 밝게 조정 */
+  border-color: #667eea;
+}
+
+body.dark-mode .account-item {
+    background-color: #333;
+    border-color: #444;
+}
+body.dark-mode .account-item:hover {
+    background-color: #444;
+}
+body.dark-mode .account-name {
+    color: white;
+}
